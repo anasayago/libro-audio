@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a1a2e">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <title>Libro a Audio</title>
+</head>
+<body>
+
+  <div class="container">
+    <h1>📚 Libro a Audio</h1>
+
+    <!-- Estado y progreso -->
+    <div class="stats">
+      <span id="paginas-count">0 páginas</span>
+      <span id="palabras-count">0 palabras</span>
+    </div>
+
+    <!-- Botón cámara -->
+    <div class="camera-section">
+      <input type="file" id="camara" accept="image/*" capture="environment" hidden>
+      <button class="btn-principal" onclick="document.getElementById('camara').click()">
+        📸 Fotografiar página
+      </button>
+    </div>
+
+    <!-- Preview de la foto -->
+    <img id="preview" hidden />
+
+    <!-- Estado del OCR -->
+    <div id="ocr-status" class="status" hidden></div>
+
+    <!-- Texto extraído de la página actual -->
+    <div id="texto-actual" class="texto-box" hidden>
+      <h3>Texto extraído:</h3>
+        <textarea id="texto-actual-contenido" rows="8"></textarea>
+        <div class="acciones">
+        <button class="btn-secundario" onclick="confirmarPagina()">✅ Confirmar y añadir</button>
+        <button class="btn-peligro" onclick="descartarPagina()">🗑️ Descartar</button>
+    </div>
+   </div>
+
+    <!-- Texto acumulado -->
+    <div id="libro-completo" class="texto-box" hidden>
+      <h3>📖 Libro completo:</h3>
+      <textarea id="libro-texto" rows="10"></textarea>
+    </div>
+
+    <!-- Acciones finales -->
+    <div class="acciones" id="acciones" hidden>
+      <button class="btn-secundario" onclick="descargarTexto()">💾 Descargar texto</button>
+      <button class="btn-audio" id="btn-audio" onclick="toggleAudio()">▶️ Escuchar</button>
+      <button class="btn-audio" onclick="descargarAudio()">🎧 Descargar audio</button>
+    </div>
+  </div>
+
+  <!-- Tesseract.js -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
